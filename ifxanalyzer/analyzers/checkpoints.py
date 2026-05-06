@@ -6,7 +6,7 @@ class CheckpointsAnalyzer(BaseAnalyzer):
     name          = "Checkpoints (onstat -g ckp)"
     description   = "Analiza triggers, tiempos y advertencias del physical log."
     order         = 6
-    output_file   = "salida_checkpoints.txt"
+    output_file   = "6_salida_checkpoints.txt"
     file_patterns = ["onstat.g.ckp"]
 
     def analyze_to_file(self, files: dict, out):

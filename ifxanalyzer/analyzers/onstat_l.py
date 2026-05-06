@@ -6,7 +6,7 @@ class LoggingAnalyzer(BaseAnalyzer):
     name          = "Logging (onstat -l)"
     description   = "Analiza physical log, logical log buffer y estado de los logical logs."
     order         = 7
-    output_file   = "salida_onstat.l.txt"
+    output_file   = "7_salida_loggin.txt"
     file_patterns = ["onstat.l"]
 
     def analyze_to_file(self, files: dict, out):

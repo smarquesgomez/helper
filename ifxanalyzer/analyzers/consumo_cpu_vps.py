@@ -6,7 +6,7 @@ class CpuVpsAnalyzer(BaseAnalyzer):
     name          = "CPU / VPs (onstat -g act/glo/rea)"
     description   = "Analiza threads activos, sesiones, Virtual Processors y threads en espera."
     order         = 1
-    output_file   = "salida_consumo_cpu_vps.txt"
+    output_file   = "1_salida_consumo_cpu_vps.txt"
     file_patterns = ["onstat.g.act", "onstat.g.glo", "onstat.g.rea"]
 
     def analyze_to_file(self, files: dict, out):

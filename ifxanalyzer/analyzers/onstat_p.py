@@ -5,7 +5,7 @@ class OnstatPAnalyzer(BaseAnalyzer):
     name          = "Profile (onstat -p)"
     description   = "Analiza cache, commits/rollbacks, overflows, CPU, RA y deadlocks."
     order         = 5
-    output_file   = "salida_onstat.p.txt"
+    output_file   = "5_salida_profiling.txt"
     file_patterns = ["onstat.p"]
 
     def analyze_to_file(self, files: dict, out):

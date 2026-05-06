@@ -7,7 +7,7 @@ class LocksAnalyzer(BaseAnalyzer):
     name          = "Locks (onstat -k)"
     description   = "Analiza tipos de locks activos y lock table overflows."
     order         = 8
-    output_file   = "salida_locks_onstat_k.txt"
+    output_file   = "8_salida_locks.txt"
     file_patterns = ["onstat.k"]
 
     def analyze_to_file(self, files: dict, out):

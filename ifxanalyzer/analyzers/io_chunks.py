@@ -6,7 +6,7 @@ class IoChunksAnalyzer(BaseAnalyzer):
     name          = "I/O Chunks (onstat -g iof + onstat -D)"
     description   = "Top 20 chunks por io/s y cantidad de dbspaces/chunks activos."
     order         = 3
-    output_file   = "i_o_chunks.txt"
+    output_file   = "3_salida_i_o_chunks.txt"
     file_patterns = ["onstat.g.iof", "onstat_D", "onstat.D"]
 
     def analyze_to_file(self, files: dict, out):

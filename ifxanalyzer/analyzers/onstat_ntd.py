@@ -5,7 +5,7 @@ class NtdAnalyzer(BaseAnalyzer):
     name          = "Red / Clientes (onstat -g ntd)"
     description   = "Analiza conexiones de red y porcentaje de rejected por cliente."
     order         = 4
-    output_file   = "ntd_onstat.g.ntd.txt"
+    output_file   = "4_salida_networking.txt"
     file_patterns = ["onstat.g.ntd"]
 
     def analyze_to_file(self, files: dict, out):
