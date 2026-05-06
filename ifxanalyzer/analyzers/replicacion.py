@@ -69,7 +69,7 @@ class ReplicacionAnalyzer(BaseAnalyzer):
             print(f"  Estado               : {sec_status or 'N/A'}", file=out)
 
             # Diferencia de logs respecto al primario
-            if prim_log_id is not 00 and sec_log_id is not 00:
+            if prim_log_id is not 0 and sec_log_id is not 0:
                 diff_logs  = prim_log_id - sec_log_id
                 diff_pages = prim_log_page - sec_log_page
                 if diff_logs == 0:
@@ -79,7 +79,7 @@ class ReplicacionAnalyzer(BaseAnalyzer):
                     if "HDR" in (sec_type or "") and diff_logs >= 2:
                         print(f"  ALERTA: El secundario está a {diff_logs} logs de distancia del primario.", file=out)
             else:
-                print("  Distancia al primario: No se pudo calcular (datos insuficientes).", file=out)
+                print("  Distancia al primario: -.", file=out)
 
             print(file=out)
 
