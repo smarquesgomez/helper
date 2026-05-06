@@ -6,7 +6,7 @@ class ReplicacionAnalyzer(BaseAnalyzer):
     name          = "Replicación (onstat -g cluster)"
     description   = "Analiza estado de replicación: primario y secundarios."
     order         = 9
-    output_file   = "replicacion.txt"
+    output_file   = "9_salida_replicacion.txt"
     file_patterns = ["onstat.g.cluster", "onstat_g_cluster"]
 
     def analyze_to_file(self, files: dict, out):
@@ -49,7 +49,7 @@ class ReplicacionAnalyzer(BaseAnalyzer):
         # ── Secundarios ───────────────────────────────────────────
         if not secondaries:
             print("Secundarios:", file=out)
-            print("  ALERTA: No se encontraron servidores secundarios.", file=out)
+            print("No se encontraron servidores secundarios.", file=out)
             print(file=out)
             return
 
@@ -69,7 +69,7 @@ class ReplicacionAnalyzer(BaseAnalyzer):
             print(f"  Estado               : {sec_status or 'N/A'}", file=out)
 
             # Diferencia de logs respecto al primario
-            if prim_log_id is not None and sec_log_id is not None:
+            if prim_log_id is not 00 and sec_log_id is not 00:
                 diff_logs  = prim_log_id - sec_log_id
                 diff_pages = prim_log_page - sec_log_page
                 if diff_logs == 0:
