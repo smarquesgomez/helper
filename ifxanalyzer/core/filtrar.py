@@ -1,7 +1,3 @@
-"""
-filtrar.py — Copia solo los archivos relevantes de una carpeta ifxcollect.
-"""
-
 import os
 import shutil
 
@@ -14,10 +10,6 @@ PATTERNS = [
 
 
 def filtrar(origen: str, destino: str) -> list:
-    """
-    Copia archivos relevantes de 'origen' a 'destino'.
-    Devuelve lista de nombres copiados.
-    """
     os.makedirs(destino, exist_ok=True)
     copiados = []
     for nombre in os.listdir(origen):

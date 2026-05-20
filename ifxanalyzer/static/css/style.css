@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   IFX Analyzer — Stylesheet
-   Theme: Industrial / Monospaced / High-contrast
-   ═══════════════════════════════════════════════════ */
-
 :root {
   --bg:        #0d0f12;
   --bg2:       #13161b;
@@ -51,14 +46,12 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── App shell ─────────────────────────────────── */
 .app-shell {
   display: flex;
   height: 100vh;
   overflow: hidden;
 }
 
-/* ── Sidebar ────────────────────────────────────── */
 .sidebar {
   width: var(--sidebar-w);
   background: var(--bg2);
@@ -147,7 +140,6 @@ html, body {
   color: var(--text3);
 }
 
-/* ── Main content ──────────────────────────────── */
 .main-content {
   flex: 1;
   overflow-y: auto;
@@ -157,7 +149,6 @@ html, body {
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
-/* ── Panel header ──────────────────────────────── */
 .panel-header { margin-bottom: 32px; }
 
 .panel-header h1 {
@@ -182,7 +173,6 @@ html, body {
   font-size: 12px;
 }
 
-/* ── Upload zone ───────────────────────────────── */
 .upload-zone {
   border: 2px dashed var(--border2);
   border-radius: 10px;
@@ -225,7 +215,6 @@ html, body {
   color: var(--text3);
 }
 
-/* ── File list ─────────────────────────────────── */
 .file-list {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -309,7 +298,6 @@ html, body {
 .file-tag.recognized { background: var(--ok-dim); color: var(--ok-text); }
 .file-tag.unknown    { background: var(--bg3); color: var(--text3); }
 
-/* ── Action row ────────────────────────────────── */
 .action-row { display: flex; justify-content: flex-start; margin-bottom: 28px; }
 
 .btn-analyze {
@@ -336,7 +324,6 @@ html, body {
 .btn-arrow { font-size: 16px; transition: transform 0.2s; }
 .btn-analyze:hover .btn-arrow { transform: translateX(3px); }
 
-/* ── Progress ──────────────────────────────────── */
 .progress-panel {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -381,7 +368,6 @@ html, body {
   to { left: 100%; }
 }
 
-/* ── Summary cards ─────────────────────────────── */
 .summary-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -421,7 +407,6 @@ html, body {
   font-weight: 500;
 }
 
-/* ── Results list ──────────────────────────────── */
 .results-header-row {
   display: flex;
   align-items: flex-start;
@@ -518,7 +503,6 @@ html, body {
 
 .analyzer-block.open .analyzer-body { display: block; }
 
-/* ── Finding items ─────────────────────────────── */
 .finding {
   display: flex;
   gap: 14px;
@@ -601,7 +585,6 @@ html, body {
 
 .finding-detail.open { display: block; }
 
-/* ── Error state ───────────────────────────────── */
 .error-banner {
   background: var(--alert-dim);
   border: 1px solid var(--alert);
@@ -613,19 +596,16 @@ html, body {
   font-family: var(--font-mono);
 }
 
-/* ── Scrollbar ─────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
 
-/* ── Responsive ────────────────────────────────── */
 @media (max-width: 700px) {
   .sidebar { display: none; }
   .main-content { padding: 24px 20px; }
 }
 
-/* ── Output name field ─────────────────────────── */
 .field-row {
   margin-bottom: 20px;
 }
@@ -652,7 +632,6 @@ html, body {
 }
 .field-input:focus { border-color: var(--accent); }
 
-/* ── Result banner ─────────────────────────────── */
 .result-banner {
   display: flex;
   align-items: center;
@@ -690,7 +669,6 @@ html, body {
 }
 .btn-download:hover { background: var(--ok-text); color: #000; }
 
-/* ── Upload buttons ────────────────────────────── */
 .upload-buttons {
   display: flex;
   gap: 10px;

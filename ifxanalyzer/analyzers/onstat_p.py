@@ -108,8 +108,8 @@ class OnstatPAnalyzer(BaseAnalyzer):
 
     def _parse(self, lines):
         d = {k: None for k in ["read_cached","write_cached","commits","rollbacks",
-                                 "ovlock","ovuserthread","ovbuff","usercpu","syscpu",
-                                 "deadlks","dltouts","ixdaRA","idxRA","daRA","rpgs"]}
+                                "ovlock","ovuserthread","ovbuff","usercpu","syscpu",
+                                "deadlks","dltouts","ixdaRA","idxRA","daRA","rpgs"]}
         n = len(lines)
         i = 0
         while i < n:

@@ -30,12 +30,10 @@ async function loadPatterns() {
 }
 
 function isRecognized(filename) {
-  // Solo el nombre base, sin subcarpetas
   const base = filename.split(/[\\/]/).pop();
   return knownPatterns.some(p => base.startsWith(p));
 }
 
-// ── Botones de selección ─────────────────────────
 btnPickFolder.addEventListener('click', e => { e.stopPropagation(); fileInputFolder.click(); });
 btnPickFiles.addEventListener('click',  e => { e.stopPropagation(); fileInputFiles.click(); });
 
@@ -48,14 +46,12 @@ fileInputFiles.addEventListener('change', () => {
   fileInputFiles.value = '';
 });
 
-// ── Drag & drop (acepta carpetas y archivos) ─────
 dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
 dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
 dropZone.addEventListener('drop', async e => {
   e.preventDefault();
   dropZone.classList.remove('dragover');
 
-  // Intentar leer como carpeta con DataTransferItems (si el browser lo soporta)
   const items = e.dataTransfer.items;
   if (items && items.length > 0 && items[0].webkitGetAsEntry) {
     const allFiles = await readEntries(items);
@@ -90,7 +86,6 @@ async function traverseEntry(entry, files) {
   }
 }
 
-// ── Agregar archivos a la lista ──────────────────
 function addFiles(newFiles) {
   const existing = new Set(selectedFiles.map(f => f.name));
   newFiles.forEach(f => { if (!existing.has(f.name)) selectedFiles.push(f); });
@@ -113,7 +108,6 @@ function renderFileList() {
     `${selectedFiles.length} archivo(s) — ${recognized.length} reconocido(s)` +
     (ignored > 0 ? `, ${ignored} ignorado(s)` : '');
 
-  // Solo mostrar los reconocidos + primeros ignorados
   fileItems.innerHTML = '';
   const toShow = [...recognized, ...selectedFiles.filter(f => !isRecognized(f.name))].slice(0, 50);
   toShow.forEach(f => {
@@ -145,7 +139,6 @@ btnClear.addEventListener('click', () => {
   resultBanner.style.display = 'none';
 });
 
-// ── Ejecutar análisis ────────────────────────────
 btnAnalyze.addEventListener('click', runAnalysis);
 
 async function runAnalysis() {

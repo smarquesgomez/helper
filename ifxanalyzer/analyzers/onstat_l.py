@@ -82,7 +82,7 @@ class LoggingAnalyzer(BaseAnalyzer):
 
             for cur in lt["current_logs"]:
                 print(f"Log actual (flags con 'C'): número {cur['number']}, flags {cur['flags']}, "
-                      f"size {cur['size']} páginas, used {cur['used']} páginas ({cur['percent_used']}% usado)", file=out)
+                    f"size {cur['size']} páginas, used {cur['used']} páginas ({cur['percent_used']}% usado)", file=out)
             if not lt["current_logs"]:
                 print("No se identificó ningún log actual (sin flags con 'C').", file=out)
 

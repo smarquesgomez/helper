@@ -31,10 +31,10 @@ class NtdAnalyzer(BaseAnalyzer):
             pct = c["pct_rejected"]
             if pct is not None:
                 print(f"  {c['client_type']:12s} Accepted={c['accepted']:10d}, Rejected={c['rejected']:8d}, "
-                      f"Rejected/Accepted={pct:6.3f}%", file=out)
+                    f"Rejected/Accepted={pct:6.3f}%", file=out)
             else:
                 print(f"  {c['client_type']:12s} Accepted={c['accepted']:10d}, Rejected={c['rejected']:8d}, "
-                      f"Rejected/Accepted= N/A (accepted=0)", file=out)
+                    f"Rejected/Accepted= N/A (accepted=0)", file=out)
         print(file=out)
 
         print("Clientes con porcentaje de 'Rejected' > 1% de 'Accepted':", file=out)

@@ -1,7 +1,3 @@
-"""
-app.py — Rutas Flask.
-"""
-
 import os
 import shutil
 import tempfile
@@ -11,7 +7,7 @@ from flask import Flask, request, jsonify, render_template, send_file, after_thi
 from core.runner import run_on_folder, run_on_files
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = None  # Sin límite de tamaño
+app.config["MAX_CONTENT_LENGTH"] = None  
 
 
 @app.route("/")
@@ -21,10 +17,7 @@ def index():
 
 @app.route("/api/analyze/files", methods=["POST"])
 def analyze_files():
-    """
-    Flujo 2: archivos sueltos subidos desde el browser.
-    Devuelve un ZIP con los .txt de salida.
-    """
+
     uploaded = request.files.getlist("files[]")
     output_name = request.form.get("output_name", "salidas_ifxcollect").strip() or "salidas_ifxcollect"
 
@@ -43,7 +36,6 @@ def analyze_files():
 
         results = run_on_files(saved, tmp_out)
 
-        # Empaquetar salidas en ZIP
         zip_path = _make_zip(tmp_out, output_name)
 
         @after_this_request
@@ -77,6 +69,5 @@ def get_patterns():
 
 
 def _make_zip(folder: str, name: str) -> str:
-    """Crea un ZIP del contenido de folder. Devuelve la ruta del ZIP."""
     zip_base = os.path.join(tempfile.gettempdir(), name)
     return shutil.make_archive(zip_base, "zip", folder)

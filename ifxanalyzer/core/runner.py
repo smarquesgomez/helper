@@ -1,9 +1,3 @@
-"""
-runner.py — Orquestador central del análisis.
-Recibe una carpeta (con filtrado automático) o lista de archivos sueltos,
-ejecuta todos los analizadores y genera los .txt de salida.
-"""
-
 import os
 import shutil
 import tempfile
@@ -12,7 +6,6 @@ from core.filtrar import filtrar
 
 
 def _map_files(folder: str) -> dict:
-    """Mapea los archivos de una carpeta a los patrones requeridos."""
     patterns = get_required_patterns()
     found = {}
     for f in os.listdir(folder):
@@ -26,14 +19,6 @@ def _map_files(folder: str) -> dict:
 
 
 def run_on_folder(ifx_folder: str, out_folder: str) -> list:
-    """
-    Flujo 1: recibe la carpeta completa del ifxcollect.
-    - Filtra los archivos relevantes a una subcarpeta temporal
-    - Ejecuta todos los analizadores
-    - Escribe los .txt en out_folder
-    Devuelve lista de resultados {"name", "output_file", "ok", "error"}.
-    """
-    # Filtrar a carpeta temporal
     tmp = tempfile.mkdtemp(prefix="ifx_filtered_")
     try:
         filtrar(ifx_folder, tmp)
@@ -43,13 +28,6 @@ def run_on_folder(ifx_folder: str, out_folder: str) -> list:
 
 
 def run_on_files(file_paths: list, out_folder: str) -> list:
-    """
-    Flujo 2: recibe una lista de archivos sueltos.
-    - Los copia a una carpeta temporal
-    - Ejecuta todos los analizadores
-    - Escribe los .txt en out_folder
-    Devuelve lista de resultados {"name", "output_file", "ok", "error"}.
-    """
     tmp = tempfile.mkdtemp(prefix="ifx_loose_")
     try:
         for path in file_paths:
@@ -60,7 +38,6 @@ def run_on_files(file_paths: list, out_folder: str) -> list:
 
 
 def _run(src_folder: str, out_folder: str) -> list:
-    """Ejecuta todos los analizadores sobre src_folder y escribe en out_folder."""
     os.makedirs(out_folder, exist_ok=True)
     files = _map_files(src_folder)
     results = []

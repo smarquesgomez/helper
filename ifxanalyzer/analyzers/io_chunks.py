@@ -55,8 +55,7 @@ class IoChunksAnalyzer(BaseAnalyzer):
             else:
                 print("onstat -D no encontrado.", file=out)
 
-            # Solo procesamos un bloque (el archivo puede tener varios pero
-            # split_into_blocks ya los separa; acá tomamos el primero)
+    
             break
 
     def _extract_server_line(self, lines):

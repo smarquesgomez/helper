@@ -38,7 +38,7 @@ class NtdAnalyzer(BaseAnalyzer):
             for c in clients
         )
         msg = (f"{len(alerts)} cliente(s) superan 1% de rejected." if alerts
-               else "Ningún cliente supera el 1% de rejected.")
+            else "Ningún cliente supera el 1% de rejected.")
         findings.append(Finding(
             title=f"{prefix}Conexiones de red",
             message=msg,
@@ -68,7 +68,7 @@ class NtdAnalyzer(BaseAnalyzer):
                     continue
                 pct = (rejected * 100.0 / accepted) if accepted > 0 else None
                 clients.append({"client_type": parts[0], "accepted": accepted,
-                                 "rejected": rejected, "pct_rejected": pct})
+                                "rejected": rejected, "pct_rejected": pct})
         return clients
 
 
@@ -208,7 +208,7 @@ class OnstatPAnalyzer(BaseAnalyzer):
             any_ov = d["ovlock"] > 0 or d["ovuserthread"] > 0 or d["ovbuff"] > 0
             sev = Severity.ALERT if any_ov else Severity.OK
             msg = ("Se registran overflows — revisar dimensionamiento." if any_ov
-                   else "No se registran overflows.")
+                else "No se registran overflows.")
             findings.append(Finding(
                 title=f"{prefix}Overflows",
                 message=msg,
@@ -254,8 +254,8 @@ class OnstatPAnalyzer(BaseAnalyzer):
 
     def _parse(self, lines):
         d = {k: None for k in ["read_cached","write_cached","commits","rollbacks",
-                                 "ovlock","ovuserthread","ovbuff","usercpu","syscpu",
-                                 "deadlks","dltouts","ixdaRA","idxRA","daRA","rpgs"]}
+                                "ovlock","ovuserthread","ovbuff","usercpu","syscpu",
+                                "deadlks","dltouts","ixdaRA","idxRA","daRA","rpgs"]}
         n = len(lines)
         i = 0
         while i < n:
