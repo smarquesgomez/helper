@@ -58,15 +58,77 @@ class BaseAnalyzer:
     def run(self, files: dict, out_dir: str) -> dict:
         """
         Ejecuta el análisis y escribe el .txt en out_dir.
+        Si el análisis no produce información útil (output vacío o solo
+        líneas de separación/encabezado), vuelca el contenido raw de los
+        archivos onstat relevantes separados por '-------------------'.
         Devuelve {"name", "output_file", "ok", "error"}.
         """
-        out_path = os.path.join(out_dir, self.output_file)
         try:
-            with open(out_path, "w", encoding="utf-8") as out:
-                self.analyze_to_file(files, out)
-            return {"name": self.name, "output_file": self.output_file, "ok": True, "error": None}
+            import io
+            buf = io.StringIO()
+            self.analyze_to_file(files, buf)
+            content = buf.getvalue()
+
+            if self._has_useful_content(content):
+                output_file = self.output_file
+                with open(os.path.join(out_dir, output_file), "w", encoding="utf-8") as out:
+                    out.write(content)
+            else:
+                output_file = self.output_file.replace(".txt", "_RAW.txt")
+                with open(os.path.join(out_dir, output_file), "w", encoding="utf-8") as out:
+                    self._write_raw_fallback(files, out)
+
+            return {"name": self.name, "output_file": output_file, "ok": True, "error": None}
         except Exception as e:
             return {"name": self.name, "output_file": self.output_file, "ok": False, "error": str(e)}
+
+    # ── Helpers para el fallback raw ──────────────────────────────
+
+    @staticmethod
+    def _has_useful_content(content: str) -> bool:
+        """
+        Devuelve True si el contenido tiene al menos una línea 'útil',
+        es decir, una línea que no sea solo separadores (=, -, *) ni vacía.
+        """
+        SEPARATOR_CHARS = set("=-*")
+        for line in content.splitlines():
+            stripped = line.strip()
+            if not stripped:
+                continue
+            if all(c in SEPARATOR_CHARS for c in stripped):
+                continue
+            return True
+        return False
+
+    def _write_raw_fallback(self, files: dict, out) -> None:
+        """
+        Escribe el contenido raw de los archivos onstat requeridos por este
+        analizador. Si hay más de uno, los separa con '-------------------'.
+        """
+        available = [p for p in self.file_patterns if p in files]
+
+        if not available:
+            print("No se encontraron archivos de entrada para este analizador.", file=out)
+            return
+
+        print(f"[ Contenido original — formato no reconocido por el analizador '{self.name}' ]", file=out)
+        print(file=out)
+
+        for i, pattern in enumerate(available):
+            if i > 0:
+                print(file=out)
+                print("-------------------", file=out)
+                print(file=out)
+
+            path = files[pattern]
+            print(f"[ Archivo: {os.path.basename(path)} ]", file=out)
+            print(file=out)
+            try:
+                lines = self.read_file(path)
+                for line in lines:
+                    print(line.rstrip("\n"), file=out)
+            except Exception as e:
+                print(f"Error leyendo {path}: {e}", file=out)
 
     # ── Helpers comunes ───────────────────────────────────────────
 
